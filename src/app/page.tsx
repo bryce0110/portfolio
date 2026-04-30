@@ -1,7 +1,7 @@
-import Window from "@/components/Window";
+import Desktop from "@/components/Desktop";
 
 export default function Home() {
 	return (
-		<Window />
+		<Desktop />
 	);
 }
