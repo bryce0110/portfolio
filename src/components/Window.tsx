@@ -92,10 +92,16 @@ export default function Window({constraintsRef, app, window, onClose, onFocus}: 
 			dragListener={false}
 			dragElastic={0}
 			onPointerDown={() => onFocus(window.id)}
-			className="absolute bg-white border-2 border-white user-select-none"
+			className="absolute bg-white border-2 border-white select-none"
 			style={{ width, height, x, y, zIndex: window.zIndex }}
 		>
-			<div onPointerDown={(e) => dragControls.start(e)} className="flex items-center justify-between select-none bg-gray-700 p-1">
+			<div
+				onPointerDown={(e) => {
+					e.preventDefault();
+					dragControls.start(e);
+				}}
+				className="flex items-center justify-between bg-gray-700 p-1"
+			>
 				<span />
 				<span className="text-sm font-bold uppercase tracking-widest text-white">{app.title}</span>
 				<button className="w-5 h-5 font-bold bg-red-600 hover:bg-red-700 flex items-center justify-center" onClick={() => onClose(window.id)}>
@@ -103,7 +109,7 @@ export default function Window({constraintsRef, app, window, onClose, onFocus}: 
 				</button>
 			</div>
 
-			<div className="relative w-full h-full overflow-hidden p-4 text-black">
+			<div className="relative w-full h-full select-text overflow-hidden p-4 text-black">
 				<Content />
 			</div>
 
