@@ -1,12 +1,12 @@
 import type { AppDefinition } from "@/models/window";
+import AboutContent from "@/content/about.mdx";
 
 export const REGISTRY: AppDefinition[] = [
 	{
 		id: "about",
 		type: "app",
 		title: "About",
-		content: 
-			"This is a desktop environment built with Next.js. You can drag and resize the windows!",
+		content: AboutContent,
 		defaultSize: {
 			width: 400,
 			height: 300

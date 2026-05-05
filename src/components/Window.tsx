@@ -39,6 +39,7 @@ function ResizeHandle({dir, onResizeStart, onResize, onResizeEnd, className}: Re
 }
 
 export default function Window({constraintsRef, app, window, onClose, onFocus}: WindowProps) {
+	const Content = app.content;
 	const x = useMotionValue(window.position.x);
 	const y = useMotionValue(window.position.y);
 	const width = useMotionValue(window.size.width);
@@ -102,8 +103,8 @@ export default function Window({constraintsRef, app, window, onClose, onFocus}: 
 				</button>
 			</div>
 
-			<div className="relative w-full h-full overflow-hidden text-black">
-				{app.content}
+			<div className="relative w-full h-full overflow-hidden p-4 text-black">
+				<Content />
 			</div>
 
 			{/* Edges */}

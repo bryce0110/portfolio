@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { ComponentType } from "react";
 
 export type WindowSize = {
 	width: number;
@@ -21,7 +21,7 @@ export type AppDefinition = {
 	id: string;
 	type: "app";
 	title: string;
-	content: ReactNode;
+	content: ComponentType;
 	defaultSize: WindowSize;
 	initialPosition: WindowPosition;
 	launchOnStart?: boolean;
