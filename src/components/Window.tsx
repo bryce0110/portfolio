@@ -2,13 +2,14 @@
 
 import { motion, PanInfo, useDragControls, useMotionValue } from 'motion/react';
 import { RefObject, useState } from 'react';
+import { AppDefinition, WindowInstance } from '@/models/window';
 
 type WindowProps = {
 	constraintsRef: RefObject<HTMLDivElement | null>;
-	onClose: (index: number) => void;
-	id: number;
-	onFocus: (id: number) => void;
-	isActive: boolean;
+	app: AppDefinition;
+	window: WindowInstance;
+	onClose: (id: string) => void;
+	onFocus: (id: string) => void;
 }
 
 type ResizeHandleProps = {
@@ -37,18 +38,18 @@ function ResizeHandle({dir, onResizeStart, onResize, onResizeEnd, className}: Re
 	)
 }
 
-export default function Window({constraintsRef, onClose, id, onFocus, isActive}: WindowProps) {
-	const x = useMotionValue(id*32);
-	const y = useMotionValue(id*32);
-	const width = useMotionValue(400);
-	const height = useMotionValue(400);
+export default function Window({constraintsRef, app, window, onClose, onFocus}: WindowProps) {
+	const x = useMotionValue(window.position.x);
+	const y = useMotionValue(window.position.y);
+	const width = useMotionValue(window.size.width);
+	const height = useMotionValue(window.size.height);
 
 	const dragControls = useDragControls();
 	const [isResizing, setIsResizing] = useState(false);
 
 	const onResizeStart = () => {
 		setIsResizing(true);
-		onFocus(id);
+		onFocus(window.id);
 	};
 
 	const onResize = (info: PanInfo, dir: string) => {
@@ -89,20 +90,20 @@ export default function Window({constraintsRef, onClose, id, onFocus, isActive}:
 			dragControls={dragControls}
 			dragListener={false}
 			dragElastic={0}
-			onPointerDown={() => onFocus(id)}
+			onPointerDown={() => onFocus(window.id)}
 			className="absolute bg-white border-2 border-white user-select-none"
-			style={{ width, height, x, y, zIndex: isActive ? 1000 : id + 1 }}
+			style={{ width, height, x, y, zIndex: window.zIndex }}
 		>
 			<div onPointerDown={(e) => dragControls.start(e)} className="flex items-center justify-between select-none bg-gray-700 p-1">
 				<span />
-				<span className="font-bold text-white">Funny Window</span>
-				<button className="w-5 h-5 font-bold bg-red-600 hover:bg-red-700 flex items-center justify-center" onClick={() => onClose(id)}>
+				<span className="text-sm font-bold uppercase tracking-widest text-white">{app.title}</span>
+				<button className="w-5 h-5 font-bold bg-red-600 hover:bg-red-700 flex items-center justify-center" onClick={() => onClose(window.id)}>
 					x
 				</button>
 			</div>
 
 			<div className="relative w-full h-full overflow-hidden text-black">
-				TEST
+				{app.content}
 			</div>
 
 			{/* Edges */}
