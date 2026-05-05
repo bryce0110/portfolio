@@ -2,6 +2,7 @@
 
 import { motion, PanInfo, useDragControls, useMotionValue } from 'motion/react';
 import { RefObject, useState } from 'react';
+import Image from 'next/image';
 import { AppDefinition, WindowInstance } from '@/models/window';
 
 type WindowProps = {
@@ -102,7 +103,7 @@ export default function Window({constraintsRef, app, window, onClose, onFocus}: 
 				}}
 				className="flex items-center justify-between bg-gray-700 p-1"
 			>
-				<span />
+				<Image src={app.icon.src} alt={app.icon.label} width={16} height={16} />
 				<span className="text-sm font-bold uppercase tracking-widest text-white">{app.title}</span>
 				<button className="w-5 h-5 font-bold bg-red-600 hover:bg-red-700 flex items-center justify-center" onClick={() => onClose(window.id)}>
 					x
