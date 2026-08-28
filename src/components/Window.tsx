@@ -33,6 +33,9 @@ function ResizeHandle({dir, onResizeStart, onResize, onResizeEnd, className}: Re
 			}}
 			onPan={(_, info) => onResize(info, dir)}
 			onPanEnd={onResizeEnd}
+			onPointerUp={onResizeEnd}
+			onPointerCancel={onResizeEnd}
+			onLostPointerCapture={onResizeEnd}
 			className={`${className} select-none touch-none`}
 			style={{ touchAction: "none" }}
 		/>
@@ -55,27 +58,33 @@ export default function Window({constraintsRef, app, window, onClose, onFocus}: 
 	};
 
 	const onResize = (info: PanInfo, dir: string) => {
+		const viewportWidth= constraintsRef.current?.clientWidth ?? 0;
+		const viewportHeight = constraintsRef.current?.clientHeight ?? 0;
+
 		const MIN = 200;
 		const dX = info.delta.x;
 		const dY = info.delta.y;
 
+		const bottom = y.get() + height.get();
+		const right = x.get() + width.get();
+
 		if (dir.includes("n")) {
-			const currHeight = height.get();
-			const nextHeight = Math.max(MIN, currHeight - dY);
-			height.set(nextHeight);
-			y.set(y.get() + (currHeight - nextHeight));
+			const nextTop = Math.max(0, Math.min(bottom - MIN, y.get() + dY));
+			height.set(bottom - nextTop);
+			y.set(nextTop);
 		}
 		if (dir.includes("s")) {
-			height.set(Math.max(MIN, height.get() + dY));
+			const nextBottom = Math.min(viewportHeight, Math.max(y.get() + MIN, bottom + dY));
+			height.set(nextBottom - y.get());
 		}
 		if (dir.includes("e")) {
-			width.set(Math.max(MIN, width.get() + dX));
+			const nextRight = Math.min(viewportWidth, Math.max(x.get() + MIN, right + dX));
+			width.set(nextRight - x.get());
 		}
 		if (dir.includes("w")) {
-			const currWidth = width.get();
-			const nextWidth = Math.max(MIN, currWidth - dX);
-			width.set(nextWidth);
-			x.set(x.get() + (currWidth - nextWidth));
+			const nextLeft = Math.max(0, Math.min(right - MIN, x.get() + dX));
+			width.set(right - nextLeft);
+			x.set(nextLeft);
 		}
 	}
 
@@ -93,7 +102,7 @@ export default function Window({constraintsRef, app, window, onClose, onFocus}: 
 			dragListener={false}
 			dragElastic={0}
 			onPointerDown={() => onFocus(window.id)}
-			className="absolute bg-white border-2 border-white select-none"
+			className="flex flex-col bg-white border-2 border-white select-none"
 			style={{ width, height, x, y, zIndex: window.zIndex }}
 		>
 			<div
@@ -110,7 +119,7 @@ export default function Window({constraintsRef, app, window, onClose, onFocus}: 
 				</button>
 			</div>
 
-			<div className="relative w-full h-full select-text overflow-hidden p-4 text-black">
+			<div className="flex-1 min-h-0 relative w-full select-text overflow-hidden p-4 text-black">
 				<Content />
 			</div>
 
