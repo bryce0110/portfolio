@@ -32,8 +32,8 @@ export const REGISTRY: AppDefinition[] = [
 			height: 300
 		},
 		initialPosition: {
-			x: 200,
-			y: 200
+			x: 50,
+			y: 50
 		},
 		launchOnStart: false,
 		icon: {

@@ -102,7 +102,7 @@ export default function Window({constraintsRef, app, window, onClose, onFocus}: 
 			dragListener={false}
 			dragElastic={0}
 			onPointerDown={() => onFocus(window.id)}
-			className="flex flex-col bg-white border-2 border-white select-none"
+			className="flex flex-col absolute bg-white border-1 border-black select-none"
 			style={{ width, height, x, y, zIndex: window.zIndex }}
 		>
 			<div

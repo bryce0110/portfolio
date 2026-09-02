@@ -62,7 +62,7 @@ export default function Desktop() {
 	return (
 		<div ref={desktopRef} className="relative h-screen w-screen overflow-hidden">
 			{appsById.size > 0 && (
-				<div className="absolute top-4 left-4 flex gap-2">
+				<div className="absolute top-4 left-4 flex flex-col gap-2">
 					{Array.from(appsById.values()).map((app) => (
 						<Icon key={app.id} icon={app.icon} onClick={() => openWindow(app.id)} />
 					))}
