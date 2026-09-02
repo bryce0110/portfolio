@@ -4,6 +4,7 @@ import { useMemo, useRef, useState } from "react";
 import Window from "@/components/Window";
 import { REGISTRY } from "@/desktop/registry";
 import { AppDefinition, WindowInstance } from "@/models/window";
+import Icon from "./Icon";
 
 // TODO: Using AppDefinition for now. Eventually a folder type will be added.
 function buildWindow(window: AppDefinition, zIndex: number): WindowInstance {
@@ -29,6 +30,22 @@ export default function Desktop() {
 
 	const [windows, setWindows] = useState<WindowInstance[]>(startWindows);
 
+	const openWindow = (id: string) => {
+		const app = appsById.get(id);
+
+		if (!app) {
+			console.warn(`App with id ${id} not found`);
+			return;
+		}
+
+		if (windows.some((window) => window.appId === id)) {
+			focusWindow(id);
+			return;
+		}
+
+		setWindows([...windows, buildWindow(app, windows.length + 1)]);
+	}
+
 	const closeWindow = (id: string) => {
 		setWindows((curr) => {
 			return curr.filter((window) => window.id !== id);
@@ -44,6 +61,14 @@ export default function Desktop() {
 
 	return (
 		<div ref={desktopRef} className="relative h-screen w-screen overflow-hidden">
+			{appsById.size > 0 && (
+				<div className="absolute top-4 left-4 flex gap-2">
+					{Array.from(appsById.values()).map((app) => (
+						<Icon key={app.id} icon={app.icon} onClick={() => openWindow(app.id)} />
+					))}
+				</div>
+			)}
+
 			{windows.map((window) => {
 				const app = appsById.get(window.appId);
 
