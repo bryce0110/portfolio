@@ -76,7 +76,7 @@ export default function Desktop() {
 
 		return REGISTRY.filter((app) => app.launchOnStart).reduce<WindowInstance[]>((openWindows, app) => {
 			const position = getWindowPosition(app, desktopSize, openWindows);
-			return [...openWindows, buildWindow(app, position, openWindows.length + 1)];
+			return [...openWindows, buildWindow(app, position, openWindows.length)];
 		}, []);
 	}, [desktopSize]);
 
@@ -120,7 +120,7 @@ export default function Desktop() {
 	const focusWindow = (id: string) => {
 		setWindows((curr) => {
 			const max = curr.reduce((m, w) => Math.max(m, w.zIndex), 0);
-			return curr.map((w) => (w.id === id ? { ...w, zIndex: max + 1 } : w));
+			return curr.map((w) => (w.appId === id ? { ...w, zIndex: max + 1 } : w));
 		});
 	};
 
