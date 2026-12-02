@@ -12,10 +12,6 @@ export const REGISTRY: AppDefinition[] = [
 			width: 400,
 			height: 300
 		},
-		initialPosition: {
-			x: 100,
-			y: 100
-		},
 		launchOnStart: true,
 		icon: {
 			label: "About",
@@ -30,10 +26,6 @@ export const REGISTRY: AppDefinition[] = [
 		defaultSize: {
 			width: 400,
 			height: 300
-		},
-		initialPosition: {
-			x: 50,
-			y: 50
 		},
 		launchOnStart: false,
 		icon: {

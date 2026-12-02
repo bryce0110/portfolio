@@ -11,6 +11,7 @@ type WindowProps = {
 	window: WindowInstance;
 	onClose: (id: string) => void;
 	onFocus: (id: string) => void;
+	onMove: (id: string) => void;
 }
 
 type ResizeHandleProps = {
@@ -42,7 +43,7 @@ function ResizeHandle({dir, onResizeStart, onResize, onResizeEnd, className}: Re
 	)
 }
 
-export default function Window({constraintsRef, app, window, onClose, onFocus}: WindowProps) {
+export default function Window({constraintsRef, app, window, onClose, onFocus, onMove}: WindowProps) {
 	const Content = app.content;
 	const x = useMotionValue(window.position.x);
 	const y = useMotionValue(window.position.y);
@@ -102,6 +103,11 @@ export default function Window({constraintsRef, app, window, onClose, onFocus}: 
 			dragListener={false}
 			dragElastic={0}
 			onPointerDown={() => onFocus(window.id)}
+			onDragEnd={(_, info) => {
+				if (info.offset.x !== 0 || info.offset.y !== 0) {
+					onMove(window.id);
+				}
+			}}
 			className="flex flex-col absolute bg-white border-1 border-black select-none"
 			style={{ width, height, x, y, zIndex: window.zIndex }}
 		>

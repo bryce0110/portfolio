@@ -23,7 +23,6 @@ export type AppDefinition = {
 	title: string;
 	content: ComponentType;
 	defaultSize: WindowSize;
-	initialPosition: WindowPosition;
 	launchOnStart?: boolean;
 	icon: IconDefinition;
 };
@@ -33,5 +32,6 @@ export type WindowInstance = {
 	appId: AppDefinition["id"];
 	size: WindowSize;
 	position: WindowPosition;
+	autoPosition: boolean;
 	zIndex: number;
 }
